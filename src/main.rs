@@ -196,7 +196,7 @@ async fn update_system(output: &gtk::TextView, progress: &gtk::ProgressBar) -> O
             )));
         } else {
             pulsing.set(true);
-            progress.set_text(Some("Installing the update…"));
+            progress.set_text(Some("Installing updates…"));
         }
     })
         .await;
