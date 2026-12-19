@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: registry.fedoraproject.org/fedora:45
+    steps:
+      - name: Install build dependencies
+        run: dnf install -y gcc rust cargo gtk4-devel libadwaita-devel git
+
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: cargo build --release --locked
+
+      - name: Prepare files
+        run: |
+          mkdir dist
+          cp target/release/bluebird-updater dist/
+          cd dist
+          sha256sum bluebird-updater > bluebird-updater.sha256
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/bluebird-updater
+            dist/bluebird-updater.sha256
