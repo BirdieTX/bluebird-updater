@@ -1,0 +1,1 @@
+This project has been archived in favor of [image-updater](https://github.com/BirdieTX/image-updater).
