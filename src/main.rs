@@ -24,8 +24,6 @@ fn build_ui(app: &adw::Application) {
     // Status page: large icon, title and description.
     let status = adw::StatusPage::builder()
         .icon_name("system-software-update-symbolic")
-        .title("System updates")
-        .description("Click the button to check for updates.")
         .vexpand(true)
         .build();
 
@@ -196,7 +194,7 @@ async fn update_system(output: &gtk::TextView, progress: &gtk::ProgressBar) -> O
             )));
         } else {
             pulsing.set(true);
-            progress.set_text(Some("Installing updates…"));
+            progress.set_text(Some("Installing updatesf…"));
         }
     })
         .await;
